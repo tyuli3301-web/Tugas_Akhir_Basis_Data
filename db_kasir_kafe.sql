@@ -34,3 +34,24 @@ FOREIGN KEY(id_kategori) REFERENCES
 kategori_menu(id_kategori)
 ON UPDATE CASCADE ON DELETE RESTRICT
 );
+
+CREATE TABLE transaksi(
+id_transaksi BIGINT AUTO_INCREMENT PRIMARY KEY,
+kode_struk VARCHAR(30) NOT NULL UNIQUE,
+user_id INT NOT NULL,
+tanggal_transaksi DATETIME NOT NULL DEFAULT
+CURRENT_TIMESTAMP,
+nomor_meja VARCHAR(15) NULL,
+metode_bayar ENUM('Tunai', 'Qris', 'Debit', 'Ewallet') NOT NULL
+DEFAULT 'Tunai',
+subtotal DECIMAL(12, 2) NOT NULL DEFAULT 0,
+diskon DECIMAL(12, 2) NOT NULL DEFAULT 0,
+pajak DECIMAL(12, 2) NOT NULL DEFAULT 0,
+total_bayar DECIMAL(12, 2) NOT NULL DEFAULT 0,
+uang_diterima DECIMAL(12, 2) NOT NULL DEFAULT 0,
+kembalian DECIMAL(12, 2) NOT NULL DEFAULT 0,
+STATUS ENUM('selesai', 'batal') NOT NULL DEFAULT 'selesai',
+CONSTRAINT fk_transaksi_user
+FOREIGN KEY (user_id) REFERENCES users(user_id)
+ON UPDATE CASCADE ON DELETE RESTRICT
+);
