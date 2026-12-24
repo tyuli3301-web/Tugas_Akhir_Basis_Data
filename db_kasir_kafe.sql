@@ -3,3 +3,13 @@ CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 
 USE db_kasir_kafe;
+
+CREATE TABLE users (
+user_id INT AUTO_INCREMENT PRIMARY KEY,
+nama_lengkap VARCHAR(50) NOT NULL,
+username VARCHAR(30) NOT NULL UNIQUE,
+password_hash VARCHAR(255) NOT NULL,
+ROLE ENUM('admin', 'kasir') NOT NULL DEFAULT 'kasir',
+is_active TINYINT(1) NOT NULL DEFAULT 1,
+created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+)
