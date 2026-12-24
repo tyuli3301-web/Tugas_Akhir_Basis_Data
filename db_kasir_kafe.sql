@@ -55,3 +55,20 @@ CONSTRAINT fk_transaksi_user
 FOREIGN KEY (user_id) REFERENCES users(user_id)
 ON UPDATE CASCADE ON DELETE RESTRICT
 );
+
+CREATE TABLE detail_transaksi (
+detail_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+id_transaksi BIGINT NOT NULL,
+id_menu INT NOT NULL,
+qty INT NOT NULL,
+harga_satuan DECIMAL(12, 2) NOT NULL,
+subtotal_item DECIMAL(12, 2) NOT NULL,
+catatan VARCHAR(150)NULL,
+CONSTRAINT fk_detail_transaksi
+FOREIGN KEY(id_transaksi) REFERENCES
+transaksi(id_transaksi) ON UPDATE
+CASCADE ON DELETE CASCADE,
+CONSTRAINT fk_detail_menu
+FOREIGN KEY(id_menu) REFERENCES menu(id_menu)
+ON UPDATE CASCADE ON DELETE RESTRICT
+);
